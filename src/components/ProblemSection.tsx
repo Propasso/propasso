@@ -1,4 +1,8 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
+import { pushEvent } from "@/lib/tracking";
+import { SESSIE_EVENT, SESSIE_HREF } from "@/constants/cta";
 import { Clock, AlertTriangle, TrendingDown, Target } from "lucide-react";
 
 const problems = [
@@ -66,6 +70,17 @@ const ProblemSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div {...fadeInUp} transition={{ duration: 0.5, delay: 0.3 }} className="mt-12">
+          <Link
+            to={SESSIE_HREF}
+            onClick={() => pushEvent(SESSIE_EVENT, { event_source: "probleem" })}
+            className="inline-flex items-center gap-1.5 text-base font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Herken je dit? Bespreek in een gratis sessie waar jouw bedrijf staat
+            <ChevronRight size={18} />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
