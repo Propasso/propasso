@@ -293,7 +293,7 @@ const OverPropasso = () => {
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div {...fadeInUp} transition={{ duration: 0.6 }}>
-              <p className="eyebrow">De naam</p>
+              <p className="eyebrow">Herkomst van Propasso</p>
               <h2 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-balance">
                 Propasso: De Volgende Stap
               </h2>
@@ -337,6 +337,9 @@ const OverPropasso = () => {
                   className="w-full h-auto object-cover aspect-[4/3]"
                 />
               </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Lees hiernaast wat de link is tussen grenzen verleggen en de tandarts.
+              </p>
             </motion.div>
 
             <motion.div {...fadeInUp} transition={{ duration: 0.6, delay: 0.15 }} className="order-1 lg:order-2">
@@ -354,7 +357,7 @@ const OverPropasso = () => {
                 </p>
               </div>
 
-              <h3 className="mt-10 text-lg font-bold">OK, nog een paar random feitjes over mij:</h3>
+              <h3 className="mt-10 text-lg font-bold">Wat je nog niet van me wist:</h3>
               <ul className="mt-5 space-y-3">
                 {randomFacts.map((fact) => (
                   <li key={fact} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
