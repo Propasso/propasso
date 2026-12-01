@@ -26,8 +26,7 @@ const values = [
   {
     icon: Shield,
     title: "Onafhankelijk, zonder incentive",
-    description: "Altijd náást en met de ondernemer. We bouwen aan een waardevol en overdraagbaar bedrijf, zodat je straks kunt verkopen op je eigen voorwaarden en jouw moment."
-      ",
+    description: "Altijd náást en met de ondernemer. We bouwen aan een waardevol en overdraagbaar bedrijf, zodat je straks kunt verkopen op je eigen voorwaarden en jouw moment.",
   },
   {
     icon: Briefcase,
@@ -47,6 +46,17 @@ const values = [
     description:
       "Integriteit en vertrouwen als basis, maar scherp en direct op de inhoud wanneer een doorbraak nodig is.",
   },
+];
+
+const randomFacts = [
+  "Ondernemerschap zit in het bloed: meerdere generaties heeft mijn familie bakkerijen gehad.",
+  "Stiekem ben ik een cijfer-nerd, het verhaal achter de cijfers fascineert me.",
+  "Sport is een belangrijke uitlaatklep: hardlopen, CrossFit en Hyrox.",
+  "Op zijn tijd ga ik graag naar een festival.",
+  "Mijn favoriete taart is appeltaart, maar niet die uit de supermarkt.",
+  // Hyrox-feitje veroudert na 30 januari 2027: bijwerken met uitslag.
+  "Op 30 januari 2027 doe ik voor de tweede keer mee aan een Hyrox-wedstrijd. Dat was niet het plan, tot ik zag dat ik twee dagen eerder 45 word en in een nieuwe leeftijdscategorie val. Mijn doel is 1:20:00, acht minuten sneller dan de vorige keer.",
+  "De foto links is genomen tijdens een huttentocht in de Dolomieten. Ik dacht dat ik een ontstoken kies had, maar de tandarts stelde dat hij overbelast was. Dit had ik zelf veroorzaakt door op een via ferrata urenlang mijn kaken op elkaar te klemmen van de hoogtevrees.",
 ];
 
 const timeline = [
@@ -184,10 +194,10 @@ const OverPropasso = () => {
 
       <section className="py-16 md:py-24 lg:py-36 section-alt-bg">
         <div className="section-container">
-          <motion.div {...fadeInUp} transition={{ duration: 0.6 }} className="text-center mb-14">
-            <p className="eyebrow justify-center">Hoe ik werk</p>
+          <motion.div {...fadeInUp} transition={{ duration: 0.6 }} className="mb-14">
+            <p className="eyebrow">Hoe ik werk</p>
             <h2 className="mt-5 text-3xl md:text-4xl font-bold">Waar Propasso voor staat</h2>
-            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
               Geen verkooppraatje, geen theoretische modellen of lange rapporten voor in de la. 
               Dit is wat ik belangrijk vind in een samenwerking en waarom ondernemers kiezen voor Propasso.
             </p>
@@ -341,6 +351,16 @@ const OverPropasso = () => {
                   echte impact maken.
                 </p>
               </div>
+
+              <h3 className="mt-10 text-lg font-bold">OK, nog een paar random feitjes over mij:</h3>
+              <ul className="mt-5 space-y-3">
+                {randomFacts.map((fact) => (
+                  <li key={fact} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
+                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
         </div>

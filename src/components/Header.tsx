@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
       { label: "Je persoonlijke plan", href: "/werkwijze/persoonlijk-plan-opstellen" },
     ],
   },
-  { label: "Over Propasso", href: "/over-propasso" },
+  { label: "Over mij", href: "/over-propasso" },
   { label: "Kennisbank", href: "/kennisbank" },
   { label: "Veelgestelde vragen", href: "/veelgestelde-vragen" },
 ];
