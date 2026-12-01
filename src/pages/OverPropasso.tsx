@@ -25,20 +25,21 @@ const fadeInUp = {
 const values = [
   {
     icon: Shield,
-    title: "Onafhankelijk",
-    description: "Altijd náást de ondernemer. Transparant, met jouw doel en belang centraal; niet de deal.",
+    title: "Onafhankelijk, zonder incentive",
+    description: "Altijd náást en met de ondernemer. We bouwen aan een waardevol en overdraagbaar bedrijf, zodat je straks kunt verkopen op je eigen voorwaarden en jouw moment."
+      ",
   },
   {
     icon: Briefcase,
     title: "Professioneel",
     description:
-      "Een integrale aanpak waarbij niet de transactie centraal staat, maar jij en je bedrijf. Strategie, structuur en duidelijke keuzes.",
+      "Een integrale aanpak waarbij niet de bedrijfsverkoop centraal staat, maar jij en je bedrijf. Strategie, structuur en duidelijke begeleiding.",
   },
   {
     icon: Users,
     title: "Ervaringsdeskundige",
     description:
-      "Geen lange rapporten maar begeleiding door iemand die zelf ondernemer is geweest en weet hoe het is om 130 medewerkers te hebben, in goede én in slechte tijden.",
+      "Ik ben zelf ondernemer geweest en heb goede en slechte tijden meegemaakt. Ik weet wat het met je doet als de druk er vol op staat en 130 medewerkers van jou afhankelijk zijn.",
   },
   {
     icon: Eye,
@@ -265,10 +266,10 @@ const OverPropasso = () => {
         <div className="section-container">
           <motion.blockquote {...fadeInUp} transition={{ duration: 0.6 }} className="text-center max-w-3xl mx-auto">
             <p className="text-2xl md:text-3xl lg:text-4xl font-bold leading-snug text-foreground text-balance">
-              "Buiten je comfortzone; daar zit de echte winst."
+              Bergbeklimmer met hoogtevrees.
             </p>
             <footer className="mt-6 text-muted-foreground text-base">
-              Karel Cremers, bergbeklimmer met hoogtevrees
+              Echte groei zit buiten je comfortzone, want daar zit de echte vooruitgang. Karel Cremers
             </footer>
           </motion.blockquote>
         </div>
