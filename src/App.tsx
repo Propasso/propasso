@@ -31,10 +31,29 @@ import ExitPlanning from "./pages/ExitPlanning";
 const queryClient = new QueryClient();
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Link met anker (bv. /contact#agenda): scroll naar dat element zodra het er is.
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (tries++ < 20) {
+        timer = setTimeout(tryScroll, 100);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    tryScroll();
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
   return null;
 };
 

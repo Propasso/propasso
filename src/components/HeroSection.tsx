@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ChevronRight, ArrowDown } from "lucide-react";
+import { pushEvent } from "@/lib/tracking";
+import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
 
 const heroSubtitles = [
   "Met betere resultaten.",
@@ -87,10 +89,11 @@ const HeroSection = () => {
               <ChevronRight size={18} />
             </Link>
             <Link
-              to="/contact"
+              to={SESSIE_HREF}
+              onClick={() => pushEvent(SESSIE_EVENT, { event_source: "homepage_hero" })}
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-7 py-4 text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
             >
-              Plan een kennismaking
+              {SESSIE_LABEL}
               <ChevronRight size={18} />
             </Link>
           </motion.div>
