@@ -30,11 +30,27 @@ const stats: StatItem[] = [
   },
 ];
 
-function useCountUp(target: number, duration: number, active: boolean) {
-  const [value, setValue] = useState(0);
+declare global {
+  interface Window {
+    /** Gezet door scripts/prerender.mjs tijdens de build-time prerendering. */
+    __PRERENDER__?: boolean;
+  }
+}
+
+// Geen animatie (direct de eindwaarden) tijdens de prerender, zodat de statische
+// HTML voor zoekmachines en AI-crawlers 78%, 3–5 jaar en 40%+ bevat, en bij
+// prefers-reduced-motion. In een gewone browser blijft de animatie ongewijzigd.
+function shouldSkipAnimation(): boolean {
+  if (typeof window === "undefined") return false;
+  if (window.__PRERENDER__ === true) return true;
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
+function useCountUp(target: number, duration: number, active: boolean, instant: boolean) {
+  const [value, setValue] = useState(instant ? target : 0);
 
   useEffect(() => {
-    if (!active) return;
+    if (instant || !active) return;
     const start = performance.now();
     let raf: number;
 
@@ -49,16 +65,18 @@ function useCountUp(target: number, duration: number, active: boolean) {
 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [target, duration, active]);
+  }, [target, duration, active, instant]);
 
   return value;
 }
 
 const StatsBar = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [instant] = useState(shouldSkipAnimation);
+  const [isVisible, setIsVisible] = useState(instant);
 
   useEffect(() => {
+    if (instant) return;
     const el = sectionRef.current;
     if (!el) return;
 
@@ -74,10 +92,10 @@ const StatsBar = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [instant]);
 
-  const count78 = useCountUp(78, 1200, isVisible);
-  const count40 = useCountUp(40, 1200, isVisible);
+  const count78 = useCountUp(78, 1200, isVisible, instant);
+  const count40 = useCountUp(40, 1200, isVisible, instant);
 
   return (
     <section
@@ -118,7 +136,7 @@ const StatsBar = () => {
                     <span
                       style={{
                         opacity: isVisible ? 1 : 0,
-                        transition: "opacity 600ms ease-out",
+                        transition: instant ? "none" : "opacity 600ms ease-out",
                       }}
                     >
                       {stat.value}
@@ -174,7 +192,7 @@ const StatsBar = () => {
                     <span
                       style={{
                         opacity: isVisible ? 1 : 0,
-                        transition: "opacity 600ms ease-out",
+                        transition: instant ? "none" : "opacity 600ms ease-out",
                       }}
                     >
                       {stat.value}
