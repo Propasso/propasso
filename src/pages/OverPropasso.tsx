@@ -184,11 +184,11 @@ const OverPropasso = () => {
       <section className="py-16 md:py-24 lg:py-36 section-alt-bg">
         <div className="section-container">
           <motion.div {...fadeInUp} transition={{ duration: 0.6 }} className="text-center mb-14">
-            <p className="eyebrow justify-center">Hoe wij werken</p>
+            <p className="eyebrow justify-center">Hoe ik werk</p>
             <h2 className="mt-5 text-3xl md:text-4xl font-bold">Waar Propasso voor staat</h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Geen verkooppraatje, geen theoretische modellen. Dit is hoe wij werken en waarom ondernemers ons
-              vertrouwen.
+              Geen verkooppraatje, geen theoretische modellen of lange rapporten voor in de la. 
+              Dit is wat ik belangrijk vind in een samenwerking en waarom ondernemers kiezen voor Propasso.
             </p>
           </motion.div>
 
