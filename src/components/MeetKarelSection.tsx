@@ -10,7 +10,7 @@ import {
   TELEFOON_WEERGAVE,
 } from "@/constants/cta";
 import { ChevronRight } from "lucide-react";
-import karelPortret from "@/assets/images/karel-portret-2026.jpg";
+import karelPortret from "@/assets/images/karel-2026-groene-muur-4x5.webp";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -33,9 +33,12 @@ const MeetKarelSection = () => {
                 <img
                   src={karelPortret}
                   alt="Karel Cremers, oprichter van Propasso"
+                  width={1200}
+                  height={1500}
                   className="w-full h-auto object-cover aspect-[4/5]"
-                  style={{ objectPosition: "center 25%" }}
+                  style={{ objectPosition: "center top" }}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="hidden md:block absolute -bottom-5 -left-5 lg:-left-8 bg-accent rounded-xl px-5 py-3 shadow-lg max-w-[220px]">
