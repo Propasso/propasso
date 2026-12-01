@@ -3,16 +3,20 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import summitFlag from "@/assets/illustrations/quickscan-summit-flag.png";
+import { pushEvent } from "@/lib/tracking";
+import { SESSIE_EVENT, SESSIE_HREF } from "@/constants/cta";
 
 interface QuickscanBannerProps {
   contextLine?: string;
+  /** Lichte tweede route onder de banner, naar de gratis sessie. Default: true. */
+  showSessieLink?: boolean;
 }
 
 /**
  * Wide, compact Quickscan banner with glassmorphism ribbon styling.
  * Designed for Werkwijze & Over Propasso pages as a centered, high-impact CTA.
  */
-const QuickscanBanner = ({ contextLine }: QuickscanBannerProps) => {
+const QuickscanBanner = ({ contextLine, showSessieLink = true }: QuickscanBannerProps) => {
   return (
     <div className="section-container my-12 md:my-16">
       {contextLine && <p className="text-sm text-muted-foreground mb-3">{contextLine}</p>}
@@ -86,6 +90,19 @@ const QuickscanBanner = ({ contextLine }: QuickscanBannerProps) => {
           </div>
         </Link>
       </motion.div>
+
+      {showSessieLink && (
+        <p className="mt-4 text-sm text-muted-foreground md:text-right">
+          Liever direct persoonlijk inzicht?{" "}
+          <Link
+            to={SESSIE_HREF}
+            onClick={() => pushEvent(SESSIE_EVENT, { event_source: "quickscan_banner" })}
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Plan een gratis sessie met Karel
+          </Link>
+        </p>
+      )}
     </div>
   );
 };

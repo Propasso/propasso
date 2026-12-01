@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import PageBreadcrumb, { type BreadcrumbEntry } from "@/components/PageBreadcrumb";
+import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
 
 /**
  * Standaard hero voor alle subpagina's (Werkwijze, Over Propasso, Kennisbank,
@@ -28,7 +29,7 @@ interface PageHeroProps {
   intro?: ReactNode;
   /** Verouderd en genegeerd: hero's tonen geen illustraties meer (zie roadmap.md). Mag bij een volgende wijziging uit de pagina's. */
   illustration?: string;
-  /** Toon de standaard knoppenrij (kennismaking + Verkoopklaarscan). Default: true. */
+  /** Toon de standaard knoppenrij (gratis sessie + Verkoopklaarscan). Default: true. */
   showActions?: boolean;
   /** Optionele korte regel onder de knoppen (max 70 tekens), bijvoorbeeld over de kennismaking. */
   note?: ReactNode;
@@ -79,11 +80,11 @@ const PageHero = ({ breadcrumb, eyebrow, title, subtitle, intro, showActions = t
             {showActions && (
               <motion.div {...appear(0.2)} className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
-                  to="/contact"
-                  onClick={() => pushEvent("cta_click_contact")}
+                  to={SESSIE_HREF}
+                  onClick={() => pushEvent(SESSIE_EVENT)}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors"
                 >
-                  Plan een kennismaking
+                  {SESSIE_LABEL}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link

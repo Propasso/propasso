@@ -1,5 +1,14 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { pushEvent } from "@/lib/tracking";
+import {
+  SESSIE_EVENT,
+  SESSIE_HREF,
+  SESSIE_LABEL,
+  TELEFOON_EVENT,
+  TELEFOON_HREF,
+  TELEFOON_WEERGAVE,
+} from "@/constants/cta";
 import { ChevronRight } from "lucide-react";
 import karelPortret from "@/assets/images/karel-portret-2026.jpg";
 
@@ -65,13 +74,24 @@ const MeetKarelSection = () => {
                 <ChevronRight size={18} />
               </Link>
               <Link
-                to="/contact"
+                to={SESSIE_HREF}
+                onClick={() => pushEvent(SESSIE_EVENT, { event_source: "meet_karel" })}
                 className="inline-flex items-center gap-1.5 text-base font-semibold text-foreground/80 hover:text-primary transition-colors"
               >
-                Plan een kennismaking
+                {SESSIE_LABEL}
                 <ChevronRight size={18} />
               </Link>
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Liever eerst even sparren?{" "}
+              <a
+                href={TELEFOON_HREF}
+                onClick={() => pushEvent(TELEFOON_EVENT, { event_source: "meet_karel" })}
+                className="font-semibold text-primary underline-offset-4 hover:underline whitespace-nowrap"
+              >
+                Bel me op {TELEFOON_WEERGAVE}
+              </a>
+            </p>
           </motion.div>
         </div>
       </div>

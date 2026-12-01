@@ -13,6 +13,7 @@ import ClientLogos from "@/components/ClientLogos";
 import QuickscanBanner from "@/components/QuickscanBanner";
 import MeetKarelSection from "@/components/MeetKarelSection";
 import ThemesSection from "@/components/ThemesSection";
+import SessieSection from "@/components/SessieSection";
 
 const homepageJsonLd = [
   {
@@ -55,6 +56,7 @@ const Index = () => {
                 <ClientLogos />
                 <TargetAudience />
                 <TestimonialsSection />
+                <SessieSection />
                 <BlogSection />
                 <QuickscanBanner />
                 <CTASection />

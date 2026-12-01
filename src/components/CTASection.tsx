@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { pushEvent } from "@/lib/tracking";
+import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
 import mountainBg from "@/assets/images/mountain-hike-top.png";
 
 const fadeInUp = {
@@ -59,10 +61,11 @@ const CTASection = () => {
             <ChevronRight size={18} />
           </Link>
           <Link
-            to="/contact"
+            to={SESSIE_HREF}
+            onClick={() => pushEvent(SESSIE_EVENT, { event_source: "cta_section" })}
             className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/30 px-7 py-4 text-base font-semibold text-primary-foreground hover:border-primary-foreground/60 transition-colors"
           >
-            Plan een kennismaking
+            {SESSIE_LABEL}
             <ChevronRight size={18} />
           </Link>
         </motion.div>
