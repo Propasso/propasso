@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { ChevronRight, ArrowDown } from "lucide-react";
 import { pushEvent } from "@/lib/tracking";
 import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
+import karelHero640 from "@/assets/images/karel-hero-vrijstaand-640.webp";
+import karelHero1200 from "@/assets/images/karel-hero-vrijstaand-1200.webp";
 
 const heroSubtitles = [
   "Met betere winstgevendheid.",
@@ -25,12 +27,10 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)] flex items-center pt-16 overflow-hidden">
-      {/* Yellow accent circle */}
-      <div className="absolute top-2 -right-10 w-[120px] h-[120px] md:top-20 md:right-0 md:w-[480px] md:h-[480px] lg:w-[560px] lg:h-[560px] rounded-full bg-accent opacity-90 md:translate-x-1/6" />
+    <section className="relative min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)] flex flex-col justify-center lg:flex-row lg:items-center pt-10 lg:pt-16 overflow-hidden">
 
-      <div className="section-container relative z-10 py-6 md:py-16">
-        <div className="max-w-3xl">
+      <div className="section-container relative z-10 w-full py-6 md:py-16">
+        <div className="max-w-3xl lg:max-w-[620px] xl:max-w-[760px]">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -53,7 +53,7 @@ const HeroSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="text-2xl md:text-3xl font-semibold"
+                className="text-2xl md:text-3xl lg:text-2xl xl:text-3xl font-semibold"
                 style={{ color: "hsl(var(--teal-medium))" }}
               >
                 {heroSubtitles[activeIndex]}
@@ -100,12 +100,31 @@ const HeroSection = () => {
         </div>
       </div>
 
+      {/* Portret van Karel vóór de gele cirkel. Cirkel staat iets van de rand af,
+          het portret staat rechts van het midden van de cirkel en loopt door tot de
+          rechterrand van het scherm. Eén <img> voor alle schermen; geen fade-in (LCP). */}
+      <div className="relative ml-auto mr-0 mt-auto pt-6 w-[240px] md:w-[320px] aspect-[1/1.36] lg:absolute lg:mt-0 lg:pt-0 lg:bottom-0 lg:right-0 lg:aspect-[1/1.36] lg:w-[min(460px,calc((100svh-11rem)/1.36))] xl:w-[min(580px,calc((100svh-11rem)/1.36))]">
+        {/* Yellow accent circle */}
+        <div className="absolute top-6 lg:top-0 right-[11%] w-[92%] aspect-square rounded-full bg-accent opacity-90" />
+        <img
+          src={karelHero1200}
+          srcSet={`${karelHero640} 640w, ${karelHero1200} 1200w`}
+          sizes="(min-width: 1280px) 530px, (min-width: 1024px) 420px, (min-width: 768px) 290px, 220px"
+          width={1200}
+          height={1273}
+          alt="Karel Cremers, oprichter van Propasso"
+          {...{ fetchpriority: "high" }}
+          decoding="async"
+          className="absolute bottom-0 -right-[6%] w-[90%] h-auto"
+        />
+      </div>
+
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="hidden lg:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2"
       >
         <ArrowDown size={20} className="text-muted-foreground animate-scroll-bounce" />
       </motion.div>
