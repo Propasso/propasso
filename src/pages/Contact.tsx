@@ -18,6 +18,7 @@ import { ChevronRight, Phone, Mail, MapPin, CheckCircle2, ArrowRight, MessageCir
 import karelImg from "@/assets/images/karel-portret-2026.jpg";
 import HubSpotMeetingsEmbed from "@/components/HubSpotMeetingsEmbed";
 import { Link } from "react-router-dom";
+import { SESSIE_LABEL } from "@/constants/cta";
 
 type FaqPart = string | { text: string; to: string };
 type FaqItem = { question: string; answer: FaqPart[] };
@@ -280,7 +281,7 @@ const Contact = () => {
                 onClick={scrollToAgenda}
                 className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors w-full sm:w-auto"
               >
-                Plan een kennismaking
+                {SESSIE_LABEL}
                 <ChevronRight size={18} />
               </button>
             </motion.div>
@@ -331,7 +332,7 @@ const Contact = () => {
                   <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
                     <ChevronRight className="w-4 h-4 text-accent-foreground" />
                   </div>
-                  <h3 className="text-lg font-medium text-foreground">Plan een kennismaking</h3>
+                  <h3 className="text-lg font-medium text-foreground">{SESSIE_LABEL}</h3>
                 </div>
                 <p className="text-sm text-muted-foreground mb-6 leading-[1.75]">
                   Kies een moment in mijn agenda. Vrijblijvend, 30 minuten, online of op locatie.
@@ -630,7 +631,7 @@ const Contact = () => {
                 onClick={scrollToAgenda}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-accent-foreground hover:brightness-110 transition"
               >
-                Plan een kennismaking
+                {SESSIE_LABEL}
                 <ChevronRight className="w-4 h-4" />
               </button>
               <a

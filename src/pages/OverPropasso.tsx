@@ -7,6 +7,8 @@ import PageCTA from "@/components/PageCTA";
 import PageHero from "@/components/PageHero";
 import QuickscanBanner from "@/components/QuickscanBanner";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import { pushEvent } from "@/lib/tracking";
+import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
 
 import karelPortret from "@/assets/images/karel-portret-2026.jpg";
 import kantoor from "@/assets/images/kantoor.jpeg";
@@ -27,7 +29,6 @@ const values = [
     icon: Shield,
     title: "Onafhankelijk, zonder incentive",
     description: "Altijd náást en met de ondernemer. We bouwen aan een waardevol en overdraagbaar bedrijf, zodat je straks kunt verkopen op je eigen voorwaarden en jouw moment."
-      ",
   },
   {
     icon: Briefcase,
@@ -356,10 +357,11 @@ const OverPropasso = () => {
               </p>
               <div className="mt-8">
                 <Link
-                  to="/contact"
+                  to={SESSIE_HREF}
+                  onClick={() => pushEvent(SESSIE_EVENT, { event_source: "over_propasso" })}
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-primary/90 transition"
                 >
-                  Plan een kennismaking
+                  {SESSIE_LABEL}
                   <ChevronRight size={18} />
                 </Link>
               </div>
