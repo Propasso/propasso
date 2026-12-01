@@ -6,12 +6,12 @@ import { pushEvent } from "@/lib/tracking";
 import { SESSIE_EVENT, SESSIE_HREF, SESSIE_LABEL } from "@/constants/cta";
 
 const heroSubtitles = [
-  "Met betere resultaten.",
+  "Met betere winstgevendheid.",
   "Met een overdraagbaar bedrijf.",
-  "Met onafhankelijkheid.",
+  "Met een zelfstandig draaiend bedrijf.",
   "Met inzicht in je bedrijfswaarde.",
-  "Met verkoopklaar maken.",
-  "Met een helder plan voor daarna.",
+  "Met verkoopklaar maken van je bedrijf.",
+  "Met een persoonlijk plan voor na de bedrijfsverkoop.",
 ];
 
 const HeroSection = () => {
@@ -67,7 +67,7 @@ const HeroSection = () => {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-6 text-lg md:text-xl leading-relaxed text-muted-foreground max-w-2xl"
           >
-            Wij begeleiden MKB-ondernemers in de 3-5 jaar vóór de bedrijfsoverdracht naar maximale waarde en
+            Ik begeleid MKB-ondernemers in de 3-5 jaar vóór de bedrijfsoverdracht naar maximale waarde en
             verkoopbaarheid, met een helder plan en regie voor de ondernemer.
           </motion.p>
 
