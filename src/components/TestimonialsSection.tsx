@@ -41,7 +41,7 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold max-w-3xl leading-tight"
         >
-          Wat klanten over ons zeggen
+          Referenties van klanten
         </motion.h2>
 
         <motion.p
