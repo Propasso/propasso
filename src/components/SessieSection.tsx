@@ -44,12 +44,12 @@ const SessieSection = () => {
               id="sessie-heading"
               className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-balance"
             >
-              Na één gesprek weet je waar jij en je bedrijf staan
+              Speel je met de gedachte om te verkopen? Na één gesprek weet je wat je nu al kunt doen.
             </h2>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              In een persoonlijke sessie kijken we samen naar de koers van je bedrijf en naar wat jou als ondernemer
+              In een gratis een-op-een sessie kijken we samen naar je bedrijf, haar koers en naar wat jou als ondernemer
               drijft. Waarom denk je na over verkoop, wat wil je daarna, en wat betekent dat voor de keuzes die je nu
-              maakt? Ik heb mijn eigen bedrijf verkocht en vertel je wat ik zie.
+              maakt? Ik heb mijn eigen bedrijf verkocht en vertel je wat ik zie en wat aandacht nodig heeft.
             </p>
           </div>
 
