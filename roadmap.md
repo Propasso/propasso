@@ -40,7 +40,7 @@
 - Subpagina's gebruiken altijd `src/components/PageHero.tsx` (broodkruimel, eyebrow, H1, intro, knoppenrij, scrollpijl). Geen eigen hero-sectie meer bouwen per pagina.
 - De hero vult precies het scherm onder de header (`min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)]`), zodat de volgende sectie op de vouw begint. Inhoud staat bovenaan: geen `flex items-center` en geen verticale centrering (dat verschoof de tekst van de logolijn). Geen extra `pt-20`: PageLayout geeft al `pt-20 lg:pt-24`.
 - Tekst links op de section-container-lijn. Eén kopmaat: `text-4xl sm:text-5xl lg:text-6xl`.
-- Knoppenrij: "Plan een kennismaking" (primair, /contact, event `cta_click_contact`) en "Ontdek jouw score" (secundair, /quickscan, event `cta_click_quickscan`), beide met `event_source: "page_hero"`.
+- Knoppenrij: "Plan een gratis sessie" (primair, /contact#agenda, event `cta_click_sessie`) en "Ontdek jouw score" (secundair, /quickscan, event `cta_click_quickscan`), beide met `event_source: "page_hero"`. Tekst, doel en event van de sessieknop staan centraal in `src/constants/cta.ts`.
 - Geen illustraties of lijntekeningen in hero's (besluit Karel 19 nov 2026).
 - Gele stip: `src/components/PageAccentDot.tsx`, automatisch via PageLayout op alle pagina's behalve de homepage (de homepage houdt de eigen grote stip in HeroSection). Geen eigen gele cirkels of gloed meer toevoegen in hero's.
 - Header: `h-20 lg:h-24`. De linkerrand (`borderLeft`) van de Verkoopklaarscan-knop is bewust ontwerp, niet verwijderen.
@@ -61,6 +61,14 @@
 - [x] Artikeltemplate stap 7: inhoudsopgave "In dit artikel" ALLEEN bij articleType "antwoord" én ≥4 H2's (bij inzichtartikelen geen inhoudsopgave), altijd open, unieke ankers; ids op de h2's blijven bij alle artikelen staan; laatste regel "Veelgestelde vragen" → #veelgestelde-vragen, alleen als het FAQ-blok ook getoond wordt (dezelfde helper getFaqItems als stap 8); FAQ-h2 heeft die id; getest op 1280 en 375px
 - [ ] Artikeltemplate stap 5 en 11: wachten op akkoord (stap 5 heeft lege velden nodig — vulling pas bij artikel van 17 december)
 - [x] Artikeltemplate afsluiter: post.closingNote als één cursieve alinea na de body en vóór "Veelgestelde vragen" (dunne lijn erboven, max-w-[68ch], geen kop of knop; leeg = niets). sanityQueries.ts en types/sanity.ts niet aangeraakt
+
+## Gratis sessie als tweede route (1 dec 2026, Claude via GitHub)
+- De Verkoopklaarscan blijft de primaire knop in de homepage-hero; de gratis sessie met Karel is de tweede route. Eén doel = één label: overal "Plan een gratis sessie" naar /contact#agenda (HubSpot-agenda).
+- Teksten, doel en events centraal in `src/constants/cta.ts` (SESSIE_*, TELEFOON_*). Niet per component hardcoden.
+- Events: `cta_click_sessie` en `cta_click_bellen`, met `event_source` per plek: homepage_hero, probleem, meet_karel, sessie_blok, quickscan_banner, cta_section, page_hero, over_propasso. In GTM moet hiervoor een trigger bestaan.
+- Homepage: tekstlink onder ProblemSection, belregel in MeetKarelSection, `src/components/SessieSection.tsx` direct na TestimonialsSection, tekstlink onder QuickscanBanner (prop `showSessieLink`, default aan).
+- App.tsx ScrollToTop volgt nu ankers (#agenda, #zo-werk-ik); zonder anker blijft hij naar boven scrollen.
+- Nog niet omgezet (wacht op akkoord Karel over duur en naam): werkwijze/persoonlijk-plan (content.ts, StickyCta, SaleYearTimeline, ApproachSection, ClosingSection), Werkwijze.tsx PageCTA, PageCTA-standaardtekst, kennisbank-CTA's, QuickscanResults. Daar staat nog "kennismaking".
 
 ## Portretfoto (29 okt 2026)
 - [x] Nieuw portret van Karel gecropt naar 4:5 (1240x1550) als src/assets/images/karel-portret-2026.jpg; vervangt karel-portrait.jpg (contact), karel-portret-warm.jpg (homepage) en karel-portret-formeel.jpg (over-propasso); die drie oude bestanden zijn verwijderd. Foto getoond en bekeken op home, contact en over-propasso op 1280 en 375px.
