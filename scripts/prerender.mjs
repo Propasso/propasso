@@ -144,6 +144,12 @@ async function renderRoute(browser, route) {
       CONSENT_KEY,
     );
 
+    // Vlag voor componenten die anders pas animeren als ze in beeld komen (bijv.
+    // StatsBar): tijdens het prerenderen tonen ze direct hun eindwaarde.
+    await page.evaluateOnNewDocument(() => {
+      window.__PRERENDER__ = true;
+    });
+
     // Alleen eigen origin en *.sanity.io. Sanity-verzoeken gaan ongewijzigd door;
     // alles van derden (GTM, HubSpot, ...) wordt geblokkeerd.
     await page.setRequestInterception(true);
