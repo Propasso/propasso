@@ -50,6 +50,17 @@ const values = [
   },
 ];
 
+const randomFacts = [
+  "Ondernemerschap zit in het bloed: meerdere generaties heeft mijn familie bakkerijen gehad.",
+  "Stiekem ben ik een cijfer-nerd, het verhaal achter de cijfers fascineert me.",
+  "Sport is een belangrijke uitlaatklep: hardlopen, CrossFit en Hyrox.",
+  "Op zijn tijd ga ik graag naar een festival.",
+  "Mijn favoriete taart is appeltaart, maar niet die uit de supermarkt.",
+  // Hyrox-feitje veroudert na 30 januari 2027: bijwerken met uitslag.
+  "Op 30 januari 2027 doe ik voor de tweede keer mee aan een Hyrox-wedstrijd. Dat was niet het plan, tot ik zag dat ik twee dagen eerder 45 word en in een nieuwe leeftijdscategorie val. Mijn doel is 1:20:00, acht minuten sneller dan de vorige keer.",
+  "De foto links is genomen tijdens een huttentocht in de Dolomieten. Ik dacht dat ik een ontstoken kies had, maar de tandarts stelde dat hij overbelast was. Dit had ik zelf veroorzaakt door op een via ferrata urenlang mijn kaken op elkaar te klemmen van de hoogtevrees.",
+];
+
 const timeline = [
   {
     year: "2007",
@@ -185,10 +196,10 @@ const OverPropasso = () => {
 
       <section className="py-16 md:py-24 lg:py-36 section-alt-bg">
         <div className="section-container">
-          <motion.div {...fadeInUp} transition={{ duration: 0.6 }} className="text-center mb-14">
-            <p className="eyebrow justify-center">Hoe ik werk</p>
+          <motion.div {...fadeInUp} transition={{ duration: 0.6 }} className="mb-14">
+            <p className="eyebrow">Hoe ik werk</p>
             <h2 className="mt-5 text-3xl md:text-4xl font-bold">Waar Propasso voor staat</h2>
-            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-muted-foreground max-w-2xl leading-relaxed">
               Geen verkooppraatje, geen theoretische modellen of lange rapporten voor in de la. 
               Dit is wat ik belangrijk vind in een samenwerking en waarom ondernemers kiezen voor Propasso.
             </p>
@@ -282,7 +293,7 @@ const OverPropasso = () => {
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div {...fadeInUp} transition={{ duration: 0.6 }}>
-              <p className="eyebrow">De naam</p>
+              <p className="eyebrow">Herkomst van Propasso</p>
               <h2 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-balance">
                 Propasso: De Volgende Stap
               </h2>
@@ -326,6 +337,9 @@ const OverPropasso = () => {
                   className="w-full h-auto object-cover aspect-[4/3]"
                 />
               </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Lees hiernaast wat de link is tussen grenzen verleggen en de tandarts.
+              </p>
             </motion.div>
 
             <motion.div {...fadeInUp} transition={{ duration: 0.6, delay: 0.15 }} className="order-1 lg:order-2">
@@ -342,6 +356,16 @@ const OverPropasso = () => {
                   echte impact maken.
                 </p>
               </div>
+
+              <h3 className="mt-10 text-lg font-bold">Wat je nog niet van me wist:</h3>
+              <ul className="mt-5 space-y-3">
+                {randomFacts.map((fact) => (
+                  <li key={fact} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
+                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
         </div>
