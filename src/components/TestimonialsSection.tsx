@@ -3,22 +3,32 @@ import { Quote } from "lucide-react";
 
 const testimonials = [
   {
+    title: "Opschalen",
     quote:
       "Professionele, deskundige en betrouwbare sparringspartner. Karel levert pragmatische oplossingen die impact maken. Ik beveel hem graag aan bij andere ondernemers.",
     author: "Tom Roos",
     role: "DGA Roos Groep | Fiber Dowels",
   },
   {
+    title: "Opschalen",
     quote:
       "Karel is oprecht geïnteresseerd in zowel ondernemer als onderneming. Hij is doortastend en betrokken en beperkt zich niet tot advies alleen, maar komt ook echt in actie. Dat maakt hem bijzonder in zijn vakgebied.",
     author: "Martijn van der Maas",
     role: "DGA Widemex",
   },
   {
+    title: "Opschalen en structureren",
     quote:
       "Karel's opdracht was het opschalen van een passiegedreven bedrijf tot een professionele onderneming, mét behoud van onze 'quirkiness', filosofie en identiteit. Hij pakte deze complexe transformatie met beide handen aan.",
     author: "Simon Wijnakker",
     role: "DGA Railcolor",
+  },
+  {
+    title: "Verkoopklaar maken",
+    quote:
+      "Karel heeft ons geholpen met het in kaart brengen van waar het bedrijf stond en wat er moest gebeuren om het bedrijf goed te kunnen verkopen. Daar hebben we jaarplannen met kwartaaldoelen van gemaakt. Karel houdt een spiegel voor en vraagt door. Hij maakt grote stappen klein, zodat we ook echt aan de slag konden. Karel denkt mee en pakt dingen op als nodig, hij bewaakt de voortgang en achterhaalt de reden dat dingen niet gebeuren. Het helpt dat hij zelf ondernemer is geweest en dat hij loslaten zelf ook moeilijk vindt.",
+    author: "Anoniem",
+    role: "",
   },
 ];
 
@@ -55,7 +65,7 @@ const TestimonialsSection = () => {
           hoe moeilijk ondernemen is.
         </motion.p>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
           {testimonials.map((t, i) => (
             <motion.blockquote
               key={t.author}
@@ -63,14 +73,21 @@ const TestimonialsSection = () => {
               transition={{ duration: 0.5, delay: 0.15 * i }}
               className="relative bg-secondary rounded-2xl p-8 flex flex-col"
             >
-              <Quote size={28} className="text-primary mb-4 shrink-0" />
+              <div className="flex items-center gap-3 mb-4">
+                <Quote size={28} className="text-primary shrink-0" />
+                <span className="font-bold text-base text-foreground">
+                  {t.title}
+                </span>
+              </div>
               <p className="text-sm leading-relaxed text-foreground/80 italic flex-1">
                 "{t.quote}"
               </p>
               <footer className="mt-6 pt-4 border-t border-border">
                 <cite className="not-italic">
                   <span className="font-bold text-sm block">{t.author}</span>
-                  <span className="text-xs text-muted-foreground">{t.role}</span>
+                  {t.role && (
+                    <span className="text-xs text-muted-foreground">{t.role}</span>
+                  )}
                 </cite>
               </footer>
             </motion.blockquote>
