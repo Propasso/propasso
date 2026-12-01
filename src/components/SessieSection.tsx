@@ -18,8 +18,8 @@ import {
  */
 
 const opbrengst = [
-  "Een scherp beeld van waar je bedrijf nu staat, gezien door de ogen van een koper",
-  "Helderheid over wat jou als ondernemer drijft en wat dat betekent voor het moment van verkopen",
+  "Een duidelijk beeld van waar je bedrijf nu staat, en haar kansen en bedreigingen",
+  "Helderheid in wat jou als ondernemer drijft en wat dat betekent voor het moment van verkopen",
   "De eerste stappen die voor jouw bedrijf nu het meeste opleveren",
 ];
 
@@ -54,7 +54,7 @@ const SessieSection = () => {
           </div>
 
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary/70">Wat je meeneemt</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary/70">Wat levert het op?</p>
             <ul className="mt-4 space-y-3">
               {opbrengst.map((item) => (
                 <li key={item} className="flex gap-3 text-base leading-relaxed text-foreground/85">
