@@ -56,7 +56,7 @@ const MeetKarelSection = () => {
           >
             <p className="eyebrow">Maak kennis</p>
             <h2 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-balance">
-              Een ondernemer die het zelf heeft meegemaakt
+              Als ondernemer heb ik het zelf meegemaakt, en weet ik wat het met je doet.
             </h2>
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed text-base md:text-lg">
               <p>
