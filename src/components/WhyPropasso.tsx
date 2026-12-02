@@ -19,7 +19,7 @@ const values = [
     icon: Users,
     title: "Ondernemer & Ervaringsdeskundige",
     description:
-      "Wij kennen de dynamiek van ondernemen en bedrijfsoverdracht uit eigen ervaring. Geen theoretische modellen, maar begeleiding door een betrokken partner met lange-termijnvisie.",
+      "Ik ken de dynamiek van ondernemen en bedrijfsoverdracht uit eigen ervaring. Geen theoretische modellen, maar begeleiding door een betrokken partner met lange-termijnvisie.",
   },
   {
     icon: Eye,
@@ -56,9 +56,9 @@ const WhyPropasso = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed"
         >
-          Wij begeleiden ondernemers vóór de deal. Niet vanuit compliance,
-          transacties of succesfees, maar vanuit het belang van de ondernemer en
-          zijn bedrijf op de lange termijn.
+          Ik begeleid ondernemers naar echt resultaat naar een overdraagbaar bedrijf 
+          met meer waarde, zonder incentive of succesfees, maar echt vanuit het belang 
+          van de ondernemer en zijn bedrijf op de lange termijn.
         </motion.p>
 
         <div className="mt-14 grid gap-8 sm:grid-cols-2">
