@@ -279,7 +279,7 @@ const Contact = () => {
               </p>
               <button
                 onClick={scrollToAgenda}
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors w-full sm:w-auto"
+                className="mt-8 btn btn-primary w-full sm:w-auto"
               >
                 {SESSIE_LABEL}
                 <ChevronRight size={18} />
@@ -629,14 +629,14 @@ const Contact = () => {
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={scrollToAgenda}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-accent-foreground hover:brightness-110 transition"
+                className="btn btn-accent"
               >
                 {SESSIE_LABEL}
                 <ChevronRight className="w-4 h-4" />
               </button>
               <a
                 href="tel:+31610057566"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/30 px-7 py-4 text-base font-semibold text-primary-foreground hover:border-primary-foreground/60 hover:bg-primary-foreground/5 transition-colors"
+                className="btn btn-outline-light"
               >
                 <Phone className="w-4 h-4" />
                 Bel direct
