@@ -10,7 +10,7 @@ import {
   TELEFOON_WEERGAVE,
 } from "@/constants/cta";
 import { ChevronRight } from "lucide-react";
-import karelPortret from "@/assets/images/karel-2026-groene-muur-4x5.webp";
+import karelPortret from "@/assets/images/karel-2026-zw.webp";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -34,9 +34,9 @@ const MeetKarelSection = () => {
                   src={karelPortret}
                   alt="Karel Cremers, oprichter van Propasso"
                   width={1200}
-                  height={1500}
-                  className="w-full h-auto object-cover aspect-[4/5]"
-                  style={{ objectPosition: "center top" }}
+                  height={1600}
+                  className="w-full h-auto object-cover aspect-[4/5] scale-[1.3] origin-[48%_100%]"
+                  style={{ objectPosition: "center bottom" }}
                   loading="lazy"
                   decoding="async"
                 />

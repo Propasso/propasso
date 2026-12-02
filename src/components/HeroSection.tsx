@@ -27,7 +27,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)] flex flex-col justify-center lg:flex-row lg:items-center pt-10 lg:pt-16 overflow-hidden">
+    <section className="relative min-h-[calc(100svh-5rem)] lg:min-h-[calc(100svh-6rem)] flex items-start lg:items-center pt-4 lg:pt-16 overflow-hidden">
 
       <div className="section-container relative z-10 w-full py-6 md:py-16">
         <div className="max-w-3xl lg:max-w-[620px] xl:max-w-[760px]">
@@ -91,7 +91,7 @@ const HeroSection = () => {
             <Link
               to={SESSIE_HREF}
               onClick={() => pushEvent(SESSIE_EVENT, { event_source: "homepage_hero" })}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-7 py-4 text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary bg-background/80 lg:bg-transparent px-7 py-4 text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               {SESSIE_LABEL}
               <ChevronRight size={18} />
@@ -102,10 +102,11 @@ const HeroSection = () => {
 
       {/* Portret van Karel vóór de gele cirkel. Cirkel staat iets van de rand af,
           het portret staat rechts van het midden van de cirkel en loopt door tot de
-          rechterrand van het scherm. Eén <img> voor alle schermen; geen fade-in (LCP). */}
-      <div className="relative ml-auto mr-0 mt-auto pt-6 w-[240px] md:w-[320px] aspect-[1/1.36] lg:absolute lg:mt-0 lg:pt-0 lg:bottom-0 lg:right-0 lg:aspect-[1/1.36] lg:w-[min(460px,calc((100svh-11rem)/1.36))] xl:w-[min(580px,calc((100svh-11rem)/1.36))]">
+          rechterrand van het scherm. Onder lg staan cirkel en foto licht transparant
+          achter tekst en knoppen, rechtsonder. Eén <img> voor alle schermen; geen fade-in (LCP). */}
+      <div className="pointer-events-none absolute bottom-0 right-0 z-0 w-[58vw] max-w-[340px] aspect-[1/1.36] lg:max-w-none lg:bottom-0 lg:right-0 lg:aspect-[1/1.36] lg:w-[min(460px,calc((100svh-11rem)/1.36))] xl:w-[min(580px,calc((100svh-11rem)/1.36))]">
         {/* Yellow accent circle */}
-        <div className="absolute top-6 lg:top-0 right-[11%] w-[92%] aspect-square rounded-full bg-accent opacity-90" />
+        <div className="absolute top-0 right-[11%] w-[92%] aspect-square rounded-full bg-accent opacity-60 lg:opacity-90" />
         <img
           src={karelHero1200}
           srcSet={`${karelHero640} 640w, ${karelHero1200} 1200w`}
@@ -115,7 +116,7 @@ const HeroSection = () => {
           alt="Karel Cremers, oprichter van Propasso"
           {...{ fetchpriority: "high" }}
           decoding="async"
-          className="absolute bottom-0 -right-[6%] w-[90%] h-auto"
+          className="absolute bottom-0 -right-[6%] w-[90%] h-auto opacity-60 lg:opacity-100"
         />
       </div>
 
