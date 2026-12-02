@@ -114,7 +114,7 @@ const SaleYearTimeline = () => {
             <Link
               to="/contact"
               onClick={() => pushEvent("cta_click_contact", { event_source: "timeline" })}
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground hover:brightness-110 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="mt-7 btn btn-primary"
             >
               {t.cta}
               <ChevronRight size={18} />

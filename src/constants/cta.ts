@@ -3,7 +3,7 @@
  * Eén plek, zodat naam en knoptekst overal gelijk blijven (één doel = één label).
  * Doel: de HubSpot-agenda op /contact (sectie id="agenda").
  */
-export const SESSIE_LABEL = "Plan een gratis sessie";
+export const SESSIE_LABEL = "Boek een gratis 1-op-1 sessie";
 export const SESSIE_HREF = "/contact#agenda";
 export const SESSIE_EVENT = "cta_click_sessie";
 

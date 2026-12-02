@@ -69,7 +69,7 @@ const SessieSection = () => {
             <Link
               to={SESSIE_HREF}
               onClick={() => pushEvent(SESSIE_EVENT, { event_source: "sessie_blok" })}
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors"
+              className="mt-8 btn btn-primary"
             >
               {SESSIE_LABEL}
               <ChevronRight size={18} />
