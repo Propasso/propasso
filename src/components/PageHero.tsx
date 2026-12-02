@@ -82,7 +82,7 @@ const PageHero = ({ breadcrumb, eyebrow, title, subtitle, intro, showActions = t
                 <Link
                   to={SESSIE_HREF}
                   onClick={() => pushEvent(SESSIE_EVENT)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors"
+                  className="btn btn-primary"
                 >
                   {SESSIE_LABEL}
                   <ArrowRight className="w-4 h-4" />
@@ -90,7 +90,7 @@ const PageHero = ({ breadcrumb, eyebrow, title, subtitle, intro, showActions = t
                 <Link
                   to="/quickscan"
                   onClick={() => pushEvent("cta_click_quickscan")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-6 py-3 text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="btn btn-secondary"
                 >
                   Ontdek jouw score
                 </Link>

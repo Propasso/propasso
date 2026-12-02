@@ -35,14 +35,14 @@ const NotFound = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                className="btn btn-primary"
               >
                 <Home size={16} />
                 Naar homepage
               </Link>
               <Link
                 to="/kennisbank"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+                className="btn btn-secondary"
               >
                 Kennisbank bekijken
               </Link>
