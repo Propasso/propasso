@@ -42,7 +42,7 @@ const ValueOptionsSection = () => (
     <div className="section-container">
       <p className="eyebrow">Waarde geeft keuzes</p>
       <h2 className="mt-5 text-3xl md:text-4xl lg:text-5xl font-bold max-w-3xl leading-tight text-balance">
-        Verkoopopties bepaal je n de jaren vóór de verkoop
+        Verkoopopties bepaal je in de jaren vóór de verkoop
       </h2>
       <p className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed">
         Op de dag dat je besluit je bedrijf te verkopen, heb je weinig invloed meer op je mogelijkheden. Ze hangen af van 
