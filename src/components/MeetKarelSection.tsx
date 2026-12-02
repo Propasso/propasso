@@ -70,18 +70,18 @@ const MeetKarelSection = () => {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
+                to={SESSIE_HREF}
+                onClick={() => pushEvent(SESSIE_EVENT, { event_source: "meet_karel" })}
+                className="btn btn-primary"
+              >
+                {SESSIE_LABEL}
+                <ChevronRight size={18} />
+              </Link>
+              <Link
                 to="/over-propasso"
                 className="inline-flex items-center gap-1.5 text-base font-semibold text-primary hover:text-teal-medium transition-colors"
               >
                 Meer over Karel
-                <ChevronRight size={18} />
-              </Link>
-              <Link
-                to={SESSIE_HREF}
-                onClick={() => pushEvent(SESSIE_EVENT, { event_source: "meet_karel" })}
-                className="inline-flex items-center gap-1.5 text-base font-semibold text-foreground/80 hover:text-primary transition-colors"
-              >
-                {SESSIE_LABEL}
                 <ChevronRight size={18} />
               </Link>
             </div>

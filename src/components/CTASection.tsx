@@ -55,7 +55,7 @@ const CTASection = () => {
               window.dataLayer = window.dataLayer || [];
               window.dataLayer.push({ event: "cta_click_quickscan", page_path: window.location.pathname, event_source: "cta_section" });
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-accent-foreground hover:brightness-110 transition"
+            className="btn btn-accent"
           >
             Doe de gratis Verkoopklaarscan
             <ChevronRight size={18} />
@@ -63,7 +63,7 @@ const CTASection = () => {
           <Link
             to={SESSIE_HREF}
             onClick={() => pushEvent(SESSIE_EVENT, { event_source: "cta_section" })}
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/30 px-7 py-4 text-base font-semibold text-primary-foreground hover:border-primary-foreground/60 transition-colors"
+            className="btn btn-outline-light"
           >
             {SESSIE_LABEL}
             <ChevronRight size={18} />

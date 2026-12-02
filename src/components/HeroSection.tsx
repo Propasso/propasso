@@ -75,7 +75,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="mt-8 flex flex-col sm:flex-row gap-4"
+            className="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-start gap-4"
           >
             <Link
               to="/quickscan"
@@ -83,7 +83,7 @@ const HeroSection = () => {
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({ event: "cta_click_quickscan", page_path: window.location.pathname, event_source: "homepage" });
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors"
+              className="btn btn-primary sm:whitespace-nowrap"
             >
               Krijg inzicht in hoe verkoopklaar jij en je bedrijf zijn.
               <ChevronRight size={18} />
@@ -91,7 +91,7 @@ const HeroSection = () => {
             <Link
               to={SESSIE_HREF}
               onClick={() => pushEvent(SESSIE_EVENT, { event_source: "homepage_hero" })}
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary bg-background/80 lg:bg-transparent px-7 py-4 text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="btn btn-secondary bg-background/80 lg:bg-transparent sm:whitespace-nowrap"
             >
               {SESSIE_LABEL}
               <ChevronRight size={18} />
@@ -116,7 +116,7 @@ const HeroSection = () => {
           alt="Karel Cremers, oprichter van Propasso"
           {...{ fetchpriority: "high" }}
           decoding="async"
-          className="absolute bottom-0 -right-[6%] w-[90%] h-auto opacity-60 lg:opacity-100"
+          className="absolute bottom-0 -right-[6%] w-[90%] h-auto scale-x-[0.98] origin-bottom opacity-60 lg:opacity-100"
         />
       </div>
 
