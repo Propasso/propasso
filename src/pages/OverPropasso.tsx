@@ -383,7 +383,7 @@ const OverPropasso = () => {
                 <Link
                   to={SESSIE_HREF}
                   onClick={() => pushEvent(SESSIE_EVENT, { event_source: "over_propasso" })}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-primary/90 transition"
+                  className="btn btn-primary"
                 >
                   {SESSIE_LABEL}
                   <ChevronRight size={18} />
