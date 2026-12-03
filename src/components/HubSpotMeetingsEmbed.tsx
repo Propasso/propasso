@@ -7,7 +7,12 @@ import { Cookie } from "lucide-react";
 const MEETINGS_SRC = "https://meetings-eu1.hubspot.com/karel-cremers?embed=true";
 const SCRIPT_SRC = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
 
-const HubSpotMeetingsEmbed = () => {
+type HubSpotMeetingsEmbedProps = {
+  /** Extra classes voor de melding die verschijnt zonder statistiek-cookies. */
+  placeholderClassName?: string;
+};
+
+const HubSpotMeetingsEmbed = ({ placeholderClassName = "" }: HubSpotMeetingsEmbedProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const bookedRef = useRef(false);
   const { hasConsent, reopenBanner } = useCookieConsent();
@@ -47,7 +52,7 @@ const HubSpotMeetingsEmbed = () => {
 
   if (!allowed) {
     return (
-      <div className="rounded-xl border border-border/40 bg-muted/30 p-6 text-center">
+      <div className={`rounded-xl border border-border/40 bg-muted/30 p-6 text-center ${placeholderClassName}`}>
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
             <Cookie className="w-5 h-5 text-accent-foreground" />
