@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { CookieConsentProvider } from "@/hooks/use-cookie-consent";
 import CookieConsent from "@/components/CookieConsent";
 import CookieConsentTrigger from "@/components/CookieConsentTrigger";
@@ -30,29 +30,65 @@ import ExitPlanning from "./pages/ExitPlanning";
 
 const queryClient = new QueryClient();
 
+// Pauze bovenaan de pagina voordat er naar het anker wordt gescrold (ms).
+const ANCHOR_INTRO_DELAY = 700;
+
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const prevPathname = useRef<string | null>(null);
+
   useEffect(() => {
+    const isNewPage = prevPathname.current !== pathname;
+    prevPathname.current = pathname;
+
     if (!hash) {
       window.scrollTo(0, 0);
       return;
     }
-    // Link met anker (bv. /contact#agenda): scroll naar dat element zodra het er is.
+
+    // Link met anker (bv. /contact#direct-contact).
+    // Nieuwe pagina: eerst bovenaan tonen, dan na een korte pauze vloeiend naar het anker.
+    // Zelfde pagina: direct vloeiend naar het anker.
     const id = decodeURIComponent(hash.slice(1));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout>;
+    let cancelled = false;
+
+    const cancel = () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+
     const tryScroll = () => {
+      if (cancelled) return;
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       } else if (tries++ < 20) {
         timer = setTimeout(tryScroll, 100);
       } else {
         window.scrollTo(0, 0);
       }
     };
-    tryScroll();
-    return () => clearTimeout(timer);
+
+    if (isNewPage && !reduceMotion) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      // Wie zelf gaat scrollen, krijgt geen automatische scroll meer.
+      window.addEventListener("wheel", cancel, { passive: true, once: true });
+      window.addEventListener("touchstart", cancel, { passive: true, once: true });
+      window.addEventListener("keydown", cancel, { once: true });
+      timer = setTimeout(tryScroll, ANCHOR_INTRO_DELAY);
+    } else {
+      tryScroll();
+    }
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
   }, [pathname, hash]);
   return null;
 };
