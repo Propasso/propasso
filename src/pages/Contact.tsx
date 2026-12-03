@@ -14,7 +14,17 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import ConsentCheckboxes from "@/components/ConsentCheckboxes";
 import { pushEvent } from "@/lib/tracking";
-import { ChevronRight, Phone, Mail, MapPin, CheckCircle2, ArrowRight, MessageCircle } from "lucide-react";
+import {
+  ChevronRight,
+  Phone,
+  Mail,
+  MapPin,
+  CheckCircle2,
+  ArrowRight,
+  ArrowDown,
+  ArrowUp,
+  MessageCircle,
+} from "lucide-react";
 import karelImg from "@/assets/images/karel-portret-2026.jpg";
 import HubSpotMeetingsEmbed from "@/components/HubSpotMeetingsEmbed";
 import { Link } from "react-router-dom";
@@ -183,8 +193,8 @@ const directContactItems = [
   },
 ];
 
-const scrollToAgenda = () => {
-  document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" });
+const scrollToId = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 };
 
 const Contact = () => {
@@ -250,7 +260,7 @@ const Contact = () => {
       <PageBreadcrumb withContainer items={[{ label: "Contact" }]} />
 
       {/* ── Sectie 1: Hero ── */}
-      <section className="py-16 md:py-24 lg:py-28 relative overflow-hidden">
+      <section className="py-12 md:py-16 lg:py-12 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-accent/5 -translate-y-1/4 translate-x-1/4 blur-3xl pointer-events-none" />
 
         <div className="section-container relative">
@@ -277,23 +287,38 @@ const Contact = () => {
                 Een open gesprek over jouw situatie, zonder verplichtingen. Ik denk graag mee, persoonlijk en
                 vrijblijvend.
               </p>
-              <button
-                onClick={scrollToAgenda}
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors w-full sm:w-auto"
-              >
-                {SESSIE_LABEL}
-                <ChevronRight size={18} />
-              </button>
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <button
+                  onClick={() => scrollToId("agenda")}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground hover:bg-teal-medium transition-colors w-full sm:w-auto"
+                >
+                  Kies een moment in mijn agenda
+                  <ArrowDown size={18} />
+                </button>
+                <button
+                  onClick={() => scrollToId("direct-contact")}
+                  className="group inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                >
+                  Of bel, app of mail me direct
+                  <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                </button>
+              </div>
             </motion.div>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={1} className="hidden lg:block">
-              <div className="relative">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              custom={1}
+              className="hidden lg:flex lg:justify-end"
+            >
+              <div className="relative w-full max-w-[400px]">
                 <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/5 to-accent/10" />
                 <div className="absolute -inset-4 rounded-3xl border border-primary/5" />
                 <img
                   src={karelImg}
                   alt="Karel Cremers, oprichter Propasso"
-                  className="relative rounded-2xl w-full object-cover aspect-[3/4] shadow-xl"
+                  className="relative rounded-2xl w-full h-[min(500px,60svh)] object-cover shadow-xl"
                   style={{ objectPosition: "center 30%" }}
                   loading="eager"
                 />
@@ -303,8 +328,8 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* ── Sectie 2: Twee contactpaden ── */}
-      <section id="agenda" className="py-16 md:py-24 lg:py-36 section-neutral-bg">
+      {/* ── Sectie 2: Alle contactopties ── */}
+      <section id="agenda" className="py-12 md:py-16 section-neutral-bg scroll-mt-20">
         <div className="section-container">
           <motion.div
             initial="hidden"
@@ -312,14 +337,14 @@ const Contact = () => {
             viewport={{ once: true, margin: "-50px" }}
             variants={fadeUp}
             custom={0}
-            className="mb-12"
+            className="mb-8"
           >
             <p className="eyebrow">Afspraak maken</p>
             <h2 className="mt-4 text-2xl md:text-3xl font-bold tracking-[-0.01em]">Kies wat bij je past</h2>
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
-            {/* Pad A — Agenda */}
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
+            {/* Pad A: Agenda */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -327,91 +352,197 @@ const Contact = () => {
               variants={fadeUp}
               custom={1}
             >
-              <div className="bg-background rounded-2xl border border-border/40 p-4 md:p-8 shadow-sm overflow-hidden h-full">
+              <div className="bg-background rounded-2xl border border-border/40 p-4 md:p-6 shadow-sm overflow-hidden h-full flex flex-col">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
                     <ChevronRight className="w-4 h-4 text-accent-foreground" />
                   </div>
                   <h3 className="text-lg font-medium text-foreground">{SESSIE_LABEL}</h3>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6 leading-[1.75]">
+                <p className="text-sm text-muted-foreground mb-4 leading-[1.75]">
                   Kies een moment in mijn agenda. Vrijblijvend, 30 minuten, online of op locatie.
                 </p>
-                <HubSpotMeetingsEmbed />
+                <div className="flex-1 flex flex-col">
+                  <HubSpotMeetingsEmbed placeholderClassName="flex-1 flex flex-col items-center justify-center" />
+                </div>
               </div>
             </motion.div>
 
-            {/* Pad B — Direct contact + adres */}
+            {/* Pad B en C: Direct contact en bericht */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
               variants={fadeUp}
               custom={2}
+              className="flex flex-col gap-6"
             >
-              <div className="bg-background rounded-2xl border border-border/40 p-6 md:p-8 shadow-sm h-full flex flex-col">
-                <h3 className="text-lg font-medium text-foreground mb-6">Direct contact</h3>
+              {/* Direct contact */}
+              <div
+                id="direct-contact"
+                className="bg-background rounded-2xl border border-border/40 p-5 md:p-6 shadow-sm scroll-mt-28"
+              >
+                <h3 className="text-lg font-medium text-foreground mb-4">Bel, app of mail</h3>
 
-                <div className="space-y-3">
+                <div className="grid sm:grid-cols-3 gap-3">
                   {directContactItems.map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
                       {...(item.label === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-4 p-4 rounded-xl border border-border/40 hover:border-primary/30 hover:shadow-md transition-all duration-300"
+                      className="group flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 p-3 rounded-xl border border-border/40 hover:border-primary/30 hover:shadow-md transition-all duration-300"
                     >
                       <div
-                        className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105 ${item.iconBg}`}
+                        className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105 ${item.iconBg}`}
                       >
-                        <item.icon className={`w-5 h-5 ${item.iconColor}`} />
+                        <item.icon className={`w-[18px] h-[18px] ${item.iconColor}`} />
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                      <div className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                           {item.label}
                         </span>
-                        <span className="block text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                        <span className="block text-sm sm:text-xs lg:text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                           {item.value}
                         </span>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                     </a>
                   ))}
                 </div>
 
-                <p className="mt-5 text-sm text-muted-foreground leading-[1.75]">
-                  Bereikbaar op werkdagen. Reactie binnen een werkdag.
-                </p>
-
-                {/* Bezoekadres */}
-                <div className="mt-6 pt-6 border-t border-border/40">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">
-                        Bezoekadres
-                      </p>
-                      <p className="text-sm font-medium text-foreground leading-relaxed">
-                        Nieuwe Linie 12
-                        <br />
-                        5264 PJ Vught
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        KvK 58115439 · Ik werk door heel Nederland, bij jou op locatie of online.
-                      </p>
-                      <a
-                        href="https://www.google.com/maps/search/?api=1&query=Nieuwe+Linie+12+5264+PJ+Vught"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-primary hover:underline"
-                      >
-                        Bekijk op Google Maps
-                        <ArrowRight className="w-3 h-3" />
-                      </a>
-                    </div>
-                  </div>
+                <div className="mt-4 flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+                  <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
+                  <p>
+                    <span className="font-medium text-foreground">Nieuwe Linie 12, 5264 PJ Vught</span>
+                    {" · "}
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Nieuwe+Linie+12+5264+PJ+Vught"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                    >
+                      Google Maps
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                    <br />
+                    Bereikbaar op werkdagen. Ik werk door heel Nederland, bij jou op locatie of online. KvK
+                    58115439
+                  </p>
                 </div>
+              </div>
+
+              {/* Bericht */}
+              <div
+                id="bericht"
+                className="bg-background rounded-2xl border border-border/40 p-5 md:p-6 shadow-sm flex-1 scroll-mt-28"
+              >
+                {isSubmitted ? (
+                  <div className="py-8 text-center">
+                    <div className="w-14 h-14 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-5">
+                      <CheckCircle2 className="w-7 h-7 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-medium text-foreground">Dank voor je bericht</h3>
+                    <p className="mt-3 text-muted-foreground max-w-md mx-auto">
+                      Ik neem zo spoedig mogelijk contact met je op.
+                    </p>
+                    <Button variant="outline" className="mt-6 rounded-full" onClick={() => setIsSubmitted(false)}>
+                      Nieuw bericht sturen
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <h3 className="text-lg font-medium text-foreground">Liever een bericht sturen?</h3>
+                    <p className="mt-1 mb-4 text-sm text-muted-foreground leading-relaxed">
+                      Ik reageer persoonlijk, binnen een werkdag. Geen verkooppraatje.
+                    </p>
+                    <Form {...form}>
+                      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                        <div className="grid sm:grid-cols-2 gap-4">
+                          <FormField
+                            control={form.control}
+                            name="name"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Naam *</FormLabel>
+                                <FormControl>
+                                  <Input placeholder="Je volledige naam" className="h-11 rounded-xl" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                          <FormField
+                            control={form.control}
+                            name="email"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>E-mailadres *</FormLabel>
+                                <FormControl>
+                                  <Input
+                                    type="email"
+                                    placeholder="je@email.nl"
+                                    className="h-11 rounded-xl"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
+                        <FormField
+                          control={form.control}
+                          name="phone"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>
+                                Telefoon <span className="text-muted-foreground font-normal">(optioneel)</span>
+                              </FormLabel>
+                              <FormControl>
+                                <Input type="tel" placeholder="06 1234 5678" className="h-11 rounded-xl" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="message"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Bericht *</FormLabel>
+                              <FormControl>
+                                <Textarea
+                                  placeholder="Waar kan ik je mee helpen?"
+                                  rows={3}
+                                  className="rounded-xl resize-none"
+                                  {...field}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <ConsentCheckboxes
+                          privacyChecked={form.watch("privacy") === true}
+                          onPrivacyChange={(checked) =>
+                            form.setValue("privacy", checked as true, { shouldValidate: true })
+                          }
+                          privacyError={form.formState.errors.privacy?.message}
+                        />
+
+                        <Button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="rounded-full px-7 py-3 h-auto text-base font-semibold w-full sm:w-auto"
+                        >
+                          {isSubmitting ? "Bezig met versturen..." : "Verstuur bericht"}
+                          <ChevronRight size={18} />
+                        </Button>
+                      </form>
+                    </Form>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>
@@ -456,156 +587,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* ── Sectie 3: Formulier + vertrouwen ── */}
-      <section className="py-16 md:py-24 lg:py-36 section-alt-bg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-accent/5 blur-3xl pointer-events-none" />
-
-        <div className="section-container relative">
-          <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-            {/* Linkerkolom — vertrouwen */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={fadeUp}
-              custom={0}
-              className="lg:col-span-2"
-            >
-              <p className="eyebrow">Stuur een bericht</p>
-              <h2 className="mt-4 text-2xl md:text-3xl font-bold tracking-[-0.01em]">Liever een bericht sturen?</h2>
-              <p className="mt-4 text-muted-foreground leading-[1.75]">
-                Vul het formulier in en ik neem persoonlijk contact met je op. Geen verplichtingen, geen verkooppraatje.
-              </p>
-
-              <div className="mt-8 space-y-4">
-                {[
-                  "Persoonlijke reactie binnen een werkdag",
-                  "Vrijblijvend en vertrouwelijk",
-                  "20+ jaar ervaring met ondernemers",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-4 h-4 text-primary" />
-                    </div>
-                    <span className="text-sm font-medium text-foreground">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Rechterkolom — formulier */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={fadeUp}
-              custom={1}
-              className="lg:col-span-3"
-            >
-              <div className="bg-background rounded-2xl border border-border/30 p-6 md:p-10 shadow-sm">
-                {isSubmitted ? (
-                  <div className="py-12 text-center">
-                    <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-6">
-                      <CheckCircle2 className="w-8 h-8 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-medium text-foreground">Dank voor je bericht</h3>
-                    <p className="mt-3 text-muted-foreground max-w-md mx-auto">
-                      Ik neem zo spoedig mogelijk contact met je op.
-                    </p>
-                    <Button variant="outline" className="mt-8 rounded-full" onClick={() => setIsSubmitted(false)}>
-                      Nieuw bericht sturen
-                    </Button>
-                  </div>
-                ) : (
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                      <div className="grid sm:grid-cols-2 gap-5">
-                        <FormField
-                          control={form.control}
-                          name="name"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Naam *</FormLabel>
-                              <FormControl>
-                                <Input placeholder="Je volledige naam" className="h-12 rounded-xl" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>E-mailadres *</FormLabel>
-                              <FormControl>
-                                <Input type="email" placeholder="je@email.nl" className="h-12 rounded-xl" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-                      <FormField
-                        control={form.control}
-                        name="phone"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              Telefoon <span className="text-muted-foreground font-normal">(optioneel)</span>
-                            </FormLabel>
-                            <FormControl>
-                              <Input type="tel" placeholder="06 1234 5678" className="h-12 rounded-xl" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Bericht *</FormLabel>
-                            <FormControl>
-                              <Textarea
-                                placeholder="Waar kan ik je mee helpen?"
-                                rows={5}
-                                className="rounded-xl resize-none"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <ConsentCheckboxes
-                        privacyChecked={form.watch("privacy") === true}
-                        onPrivacyChange={(checked) =>
-                          form.setValue("privacy", checked as true, { shouldValidate: true })
-                        }
-                        privacyError={form.formState.errors.privacy?.message}
-                      />
-
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="rounded-full px-8 py-4 h-auto text-base font-semibold w-full sm:w-auto"
-                      >
-                        {isSubmitting ? "Bezig met versturen..." : "Verstuur bericht"}
-                        <ChevronRight size={18} />
-                      </Button>
-                    </form>
-                  </Form>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Sectie 4: Afsluitende CTA ── */}
       <section className="py-16 md:py-24 lg:py-36 relative overflow-hidden bg-primary">
         <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-accent/10 translate-x-1/3 -translate-y-1/3 blur-3xl" />
@@ -628,11 +609,11 @@ const Contact = () => {
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <button
-                onClick={scrollToAgenda}
+                onClick={() => scrollToId("agenda")}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-accent-foreground hover:brightness-110 transition"
               >
-                {SESSIE_LABEL}
-                <ChevronRight className="w-4 h-4" />
+                Terug naar de agenda
+                <ArrowUp className="w-4 h-4" />
               </button>
               <a
                 href="tel:+31610057566"
