@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import logo from "@/assets/logos/propasso-logo.png";
-import logoP from "@/assets/logos/favicon.png";
+import logoP from "@/assets/logos/propasso-p.svg";
 
 type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
@@ -80,7 +80,7 @@ const Header = () => {
             transition={{ duration: 0.25 }}
           />
 
-          <img src="/favicon.png" alt="Propasso - Exit Planning" className="h-10 sm:hidden" />
+          <img src={logoP} alt="Propasso - Exit Planning" width={33} height={40} className="h-10 w-auto sm:hidden" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
